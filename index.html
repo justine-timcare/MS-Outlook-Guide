@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Outlook — Working Guide</title>
+<meta name="description" content="Interactive Outlook guide: organise the inbox, build search queries, send well, and run the calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F2A3D; --body:#2B3B47; --muted:#63798A;
+  --paper:#FBFCFD; --panel:#F1F5F8; --rule:#D9E3EA;
+  --teal:#0E7C86; --teal-deep:#0A5C64; --teal-soft:#E8F2F3;
+  --amber:#8A5A12; --amber-bg:#FDF6E7; --amber-rule:#E5C583;
+  --red:#8C2F2F; --red-bg:#FBEEEE; --red-rule:#E0A9A9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--body);
+  font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.6;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px 90px}
+
+/* ---------- sticky bar ---------- */
+.bar{position:sticky;top:0;z-index:30;background:rgba(251,252,253,.97);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.barin{max-width:720px;margin:0 auto;padding:0 24px;display:flex;align-items:center;height:56px}
+.barnav{display:flex;overflow-x:auto;flex:1;align-items:center;
+  scrollbar-width:none}
+.barnav::-webkit-scrollbar{display:none}
+.barnav a{display:inline-flex;align-items:center;margin-right:16px;color:var(--muted);
+  text-decoration:none;font-size:14.5px;white-space:nowrap;padding:4px 0;
+  border-bottom:2px solid transparent}
+.barnav a svg{width:15px;height:15px;margin-right:6px}
+.barnav a:last-child{margin-right:0}
+.barnav a:hover{color:var(--teal-deep)}
+.barnav a.on{color:var(--teal-deep);border-bottom-color:var(--teal);font-weight:600}
+
+/* version toggle */
+.vt{display:inline-flex;margin-right:14px;background:var(--panel);border:1px solid var(--rule);
+  border-radius:7px;padding:2px;flex-shrink:0}
+.vt button{border:none;background:none;cursor:pointer;border-radius:5px;
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:500;
+  letter-spacing:.04em;color:var(--muted);padding:5px 10px;white-space:nowrap}
+.vt button[aria-pressed="true"]{background:#fff;color:var(--teal-deep);
+  box-shadow:0 1px 2px rgba(15,42,61,.12)}
+.vt button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+
+/* ---------- head ---------- */
+header{padding:50px 0 28px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:0 0 12px}
+h1{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(32px,6.5vw,44px);
+  line-height:1.05;letter-spacing:-.025em;color:var(--ink);margin:0 0 12px}
+.sub{font-size:19.5px;color:var(--muted);margin:0 0 22px}
+
+h2{font-family:Archivo,sans-serif;font-weight:700;font-size:25px;letter-spacing:-.018em;
+  color:var(--ink);margin:52px 0 6px;scroll-margin-top:112px;padding-top:20px;
+  border-top:1px solid var(--rule);display:flex;align-items:center}
+h2 svg{width:25px;height:25px;flex:0 0 25px;margin-right:11px;color:var(--teal)}
+h3{font-family:Archivo,sans-serif;font-weight:700;font-size:18px;color:var(--ink);
+  margin:30px 0 4px;display:flex;align-items:center}
+h3 svg{width:18px;height:18px;flex:0 0 18px;margin-right:9px;color:var(--teal)}
+p{margin:0 0 14px}
+.intro{color:var(--muted);margin-bottom:18px}
+
+svg.i{fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+
+code{font-family:"IBM Plex Mono",monospace;font-size:.86em;font-weight:500;background:var(--panel);
+  color:var(--ink);border:1px solid var(--rule);border-radius:3px;padding:1px 5px;white-space:nowrap}
+kbd{font-family:"IBM Plex Mono",monospace;font-size:.82em;font-weight:500;background:#fff;
+  color:var(--ink);border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;
+  padding:1px 6px;white-space:nowrap}
+
+ul.b{margin:6px 0 16px;padding-left:20px}
+ul.b li{margin-bottom:7px}
+ul.b li::marker{color:var(--teal)}
+
+/* icon list */
+ul.il{list-style:none;margin:10px 0 18px;padding:0}
+ul.il li{position:relative;padding:11px 0 11px 46px;border-bottom:1px solid var(--rule)}
+ul.il li:first-child{border-top:1px solid var(--rule)}
+ul.il li > svg{position:absolute;left:4px;top:13px;width:20px;height:20px;color:var(--teal-deep)}
+
+ol.steps{list-style:none;counter-reset:s;margin:8px 0 18px;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:9px 0 9px 40px;
+  border-bottom:1px solid var(--rule)}
+ol.steps li:first-child{border-top:1px solid var(--rule)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:24px;text-align:right;
+  font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
+
+/* path callout, swapped by the toggle */
+.path{display:flex;align-items:flex-start;margin:10px 0 16px;padding:11px 14px;
+  background:var(--teal-soft);border:1px solid #B7D6DA;border-radius:7px}
+.path svg{width:18px;height:18px;flex:0 0 18px;color:var(--teal-deep);margin:3px 10px 0 0}
+.path div{font-size:16.5px}
+.path .vlabel{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;
+  font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-deep);
+  margin-bottom:2px}
+[data-v]{display:none}
+[data-v].show{display:block}
+
+.tw{overflow-x:auto;margin:12px 0 20px}
+table{border-collapse:collapse;width:100%;min-width:430px;font-size:15.5px}
+th{text-align:left;background:var(--ink);color:#fff;font-family:"IBM Plex Mono",monospace;
+  font-size:10.5px;font-weight:500;letter-spacing:.11em;text-transform:uppercase;padding:9px 12px}
+td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:middle;line-height:1.45}
+tbody tr:nth-child(even){background:#F6F9FB}
+td:first-child{color:var(--ink);font-weight:600}
+table.ops td:first-child,table.keys td:first-child{font-family:"IBM Plex Mono",monospace;
+  font-weight:500;color:var(--teal-deep);white-space:nowrap}
+table.ops td:first-child{width:44%}
+table.keys td:first-child{width:32%}
+table.paths td:first-child{width:26%}
+
+/* copy button */
+.cp{border:1px solid var(--rule);background:#fff;border-radius:5px;cursor:pointer;
+  width:26px;height:24px;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--muted);margin-left:8px;vertical-align:middle;flex:0 0 26px}
+.cp svg{width:13px;height:13px}
+.cp:hover{color:var(--teal-deep);border-color:#A9C6CE}
+.cp:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.cp.done{color:var(--teal-deep);border-color:var(--teal);background:var(--teal-soft)}
+
+/* search builder */
+.builder{margin:16px 0 22px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;
+  background:#fff}
+.builder .bh{display:flex;align-items:center;padding:12px 16px;
+  background:var(--panel);border-bottom:1px solid var(--rule)}
+.builder .bh svg{width:18px;height:18px;margin-right:9px;color:var(--teal-deep)}
+.builder .bh b{font-family:Archivo,sans-serif;font-size:15.5px;color:var(--ink)}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;padding:16px}
+.fld{display:flex;flex-direction:column}
+.fld.full{grid-column:1 / -1}
+.fld label{margin-bottom:4px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.fld input[type=text],.fld input[type=date],.fld select{
+  font-family:"Source Sans 3",sans-serif;font-size:15.5px;padding:7px 10px;
+  border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);width:100%}
+.fld input:focus,.fld select:focus{outline:2px solid var(--teal);outline-offset:0;
+  border-color:var(--teal)}
+.chks{grid-column:1 / -1;display:flex;flex-wrap:wrap}
+.chk{display:inline-flex;align-items:center;margin:0 16px 0 0;font-size:16px;cursor:pointer}
+.chk input{width:16px;height:16px;margin-right:7px;accent-color:var(--teal);cursor:pointer}
+.dates{display:none;grid-column:1 / -1;gap:12px;grid-template-columns:1fr 1fr}
+.dates.on{display:grid}
+.bout{display:flex;align-items:center;padding:13px 16px;
+  border-top:1px solid var(--rule);background:var(--panel)}
+.bout code{flex:1;margin-right:10px;background:#fff;border:1px solid var(--rule);border-left:3px solid var(--teal);
+  border-radius:0 5px 5px 0;padding:9px 12px;font-size:14.5px;white-space:pre-wrap;
+  word-break:break-word;min-height:38px;display:flex;align-items:center}
+.bout code.empty{color:var(--muted);border-left-color:var(--rule)}
+.bout .cp{width:34px;height:34px;flex:0 0 34px}
+.bout .cp svg{width:15px;height:15px}
+
+.note{margin:18px 0;padding:13px 16px;background:var(--amber-bg);border:1px solid var(--amber-rule);
+  border-left:3px solid #C68C2A;border-radius:0 6px 6px 0;display:flex}
+.note.stop{background:var(--red-bg);border-color:var(--red-rule);border-left-color:var(--red)}
+.note.info{background:var(--panel);border-color:var(--rule);border-left-color:var(--teal)}
+.note > svg{width:19px;height:19px;flex:0 0 19px;color:var(--amber);margin:3px 11px 0 0}
+.note.stop > svg{color:var(--red)}
+.note.info > svg{color:var(--teal-deep)}
+.note .nb{flex:1}
+.note strong.lbl{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;
+  font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);margin-bottom:4px}
+.note.stop strong.lbl{color:var(--red)}
+.note.info strong.lbl{color:var(--teal-deep)}
+.note p{margin:0;font-size:16.5px}
+.note p + p{margin-top:7px}
+
+/* three-card row */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0 20px}
+.card{border:1px solid var(--rule);border-radius:9px;padding:14px 15px;background:#fff}
+.card svg{width:20px;height:20px;color:var(--teal-deep);margin-bottom:7px}
+.card b{display:block;font-family:Archivo,sans-serif;font-size:16px;color:var(--ink);margin-bottom:3px}
+.card span{font-size:15.5px;color:var(--muted)}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);
+  color:var(--muted);font-size:15px}
+
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap,.barin{padding-left:18px;padding-right:18px}
+  .barin{height:auto;flex-direction:column;align-items:stretch;gap:0;padding-top:8px;padding-bottom:8px}
+  .barnav{order:2;padding-top:6px}
+  .vt{order:1;align-self:flex-start;margin-bottom:2px}
+  html{scroll-padding-top:130px}
+  h2{scroll-margin-top:130px}
+  .bgrid{grid-template-columns:1fr}
+}
+@media print{
+  .bar,.cp,.builder{display:none}
+  body{font-size:11pt}
+  h2{page-break-after:avoid}
+  [data-v]{display:block!important}
+  ol.steps li,.note,table,.card{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13h4l2 3h6l2-3h4"/><path d="M4.5 6.5 3 13v5.5h18V13l-1.5-6.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-8-8-4z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h11l-2 3.5 2 3.5H5z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5h7a2 2 0 0 1 2 2V20a2 2 0 0 0-2-1.5H4z"/><path d="M20 4.5h-7a2 2 0 0 0-2 2V20a2 2 0 0 1 2-1.5h7z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4L11 8h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></symbol>
+  <symbol id="i-rules" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h10M18 17h2"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 11.5V4.5h7l9.5 9.5-7 7z"/><circle cx="7.5" cy="8" r="1.4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="M3 12.5 12 17l9-4.5M3 16.5 12 21l9-4.5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5 12 19.5a5 5 0 0 1-7-7l8-8a3.5 3.5 0 0 1 5 5l-8 8a2 2 0 0 1-2.8-2.8l7.3-7.3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.5l3.5 2"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h9a6 6 0 0 1 0 12h-3"/><path d="M8 4.5 3.5 9 8 13.5"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.5 20.5h19z"/><path d="M12 10v4.5M12 17.6v.1"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.4a3.5 3.5 0 0 1 0 6.2M17 14.6A6 6 0 0 1 21 20"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5L9 20H4v-5z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 5.5H5.5a2 2 0 0 0-2 2v10"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.5" cy="6" r="2.8"/><circle cx="6.5" cy="12" r="2.8"/><circle cx="17.5" cy="18" r="2.8"/><path d="M9 10.6 15 7.4M9 13.4l6 3.2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7 14h10"/></symbol>
+</svg>
+
+<div class="bar">
+  <div class="barin">
+    <div class="vt" role="group" aria-label="Choose your Outlook version">
+      <button type="button" data-set="classic" aria-pressed="true">Classic</button>
+      <button type="button" data-set="new" aria-pressed="false">New Outlook</button>
+    </div>
+    <nav class="barnav" aria-label="Sections">
+      <a href="#inbox"><svg class="i"><use href="#i-inbox" xlink:href="#i-inbox"/></svg>Inbox</a>
+      <a href="#find"><svg class="i"><use href="#i-search" xlink:href="#i-search"/></svg>Find</a>
+      <a href="#send"><svg class="i"><use href="#i-send" xlink:href="#i-send"/></svg>Sending</a>
+      <a href="#followup"><svg class="i"><use href="#i-flag" xlink:href="#i-flag"/></svg>Follow-up</a>
+      <a href="#calendar"><svg class="i"><use href="#i-cal" xlink:href="#i-cal"/></svg>Calendar</a>
+      <a href="#ref"><svg class="i"><use href="#i-book" xlink:href="#i-book"/></svg>Reference</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Training guide</p>
+  <h1>Microsoft Outlook</h1>
+  <p class="sub">Organise the inbox, find anything in seconds, send without regret, and run the calendar.</p>
+  <div class="note info">
+    <svg class="i"><use href="#i-layers" xlink:href="#i-layers"/></svg>
+    <div class="nb">
+      <strong class="lbl">Set your version first</strong>
+      <p>Two versions of Outlook are in use and the menus differ. Use the toggle at the top to switch this guide between them — every menu path below follows your choice.</p>
+      <p>Not sure which you have? If there's a <strong>New Outlook</strong> toggle at the top right of your window, you're on <strong>Classic</strong>.</p>
+    </div>
+  </div>
+</header>
+
+<h2 id="inbox"><svg class="i"><use href="#i-inbox" xlink:href="#i-inbox"/></svg>Get the inbox under control</h2>
+
+<h3><svg class="i"><use href="#i-folder" xlink:href="#i-folder"/></svg>Folders</h3>
+<p>Keep it shallow. Three or four folders you actually use beat twenty you don't — one per major project or client, one for things you're waiting on, and Archive for the rest.</p>
+<ul class="il">
+  <li><svg class="i"><use href="#i-inbox" xlink:href="#i-inbox"/></svg><strong>Archive, don't delete.</strong> It keeps the message and clears the inbox, and search still finds it. <kbd>Backspace</kbd> archives the selected message.</li>
+  <li><svg class="i"><use href="#i-folder" xlink:href="#i-folder"/></svg><strong>Move</strong> with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>, then start typing the folder name.</li>
+  <li><svg class="i"><use href="#i-search" xlink:href="#i-search"/></svg><strong>Don't file by date.</strong> Search is faster than any folder tree you can build.</li>
+</ul>
+
+<h3><svg class="i"><use href="#i-rules" xlink:href="#i-rules"/></svg>Rules — file things before you see them</h3>
+<p>Best for predictable noise: system notifications, newsletters, automated reports.</p>
+
+<div class="path" data-v="classic">
+  <svg class="i"><use href="#i-rules" xlink:href="#i-rules"/></svg>
+  <div><span class="vlabel">Classic Outlook</span><strong>Home</strong> › <strong>Rules</strong> › <strong>Manage Rules &amp; Alerts</strong></div>
+</div>
+<div class="path" data-v="new">
+  <svg class="i"><use href="#i-rules" xlink:href="#i-rules"/></svg>
+  <div><span class="vlabel">New Outlook</span><strong>Settings</strong> (gear) › <strong>Mail</strong> › <strong>Rules</strong></div>
+</div>
+
+<p>Quickest way in: right-click a message typical of what you want handled, choose <strong>Rules</strong> › <strong>Create Rule</strong>, and Outlook fills in the conditions from that message.</p>
+
+<div class="note">
+  <svg class="i"><use href="#i-warn" xlink:href="#i-warn"/></svg>
+  <div class="nb">
+    <strong class="lbl">Don't auto-file anything you must act on</strong>
+    <p>A rule that moves messages out of the inbox moves them out of sight. Use rules for things you read later, never for things someone is waiting on you for.</p>
+  </div>
+</div>
+
+<h3><svg class="i"><use href="#i-tag" xlink:href="#i-tag"/></svg>Categories</h3>
+<p>Colour labels that work across mail, calendar and tasks. Unlike folders, a message can carry several. Right-click a message › <strong>Categorize</strong>. Rename the default colours to something meaningful the first time you use them.</p>
+
+<h3><svg class="i"><use href="#i-layers" xlink:href="#i-layers"/></svg>Focused Inbox</h3>
+<p>Splits mail into <strong>Focused</strong> and <strong>Other</strong>. Useful if your inbox is noisy, a liability if you forget the second tab exists.</p>
+<div class="path" data-v="classic">
+  <svg class="i"><use href="#i-layers" xlink:href="#i-layers"/></svg>
+  <div><span class="vlabel">Classic Outlook</span><strong>View</strong> › <strong>Show Focused Inbox</strong></div>
+</div>
+<div class="path" data-v="new">
+  <svg class="i"><use href="#i-layers" xlink:href="#i-layers"/></svg>
+  <div><span class="vlabel">New Outlook</span><strong>Settings</strong> › <strong>Mail</strong> › <strong>Layout</strong></div>
+</div>
+<p>If you keep it on, check <strong>Other</strong> once a day.</p>
+
+<h2 id="find"><svg class="i"><use href="#i-search" xlink:href="#i-search"/></svg>Find anything</h2>
+<p class="intro">Search operators turn a two-minute scroll into a two-second result. Build one below, or type them straight into the search box.</p>
+
+<div class="builder">
+  <div class="bh"><svg class="i"><use href="#i-search" xlink:href="#i-search"/></svg><b>Search builder</b></div>
+  <div class="bgrid">
+    <div class="fld">
+      <label for="q-from">From</label>
+      <input type="text" id="q-from" placeholder="jane smith">
+    </div>
+    <div class="fld">
+      <label for="q-subj">Subject contains</label>
+      <input type="text" id="q-subj" placeholder="monthly report">
+    </div>
+    <div class="fld full">
+      <label for="q-when">Received</label>
+      <select id="q-when">
+        <option value="">Any time</option>
+        <option value="today">Today</option>
+        <option value="yesterday">Yesterday</option>
+        <option value="this week">This week</option>
+        <option value="last week">Last week</option>
+        <option value="this month">This month</option>
+        <option value="last month">Last month</option>
+        <option value="range">Between two dates…</option>
+      </select>
+    </div>
+    <div class="dates" id="q-dates">
+      <div class="fld"><label for="q-d1">From date</label><input type="date" id="q-d1"></div>
+      <div class="fld"><label for="q-d2">To date</label><input type="date" id="q-d2"></div>
+    </div>
+    <div class="chks">
+      <label class="chk"><input type="checkbox" id="q-att"> Has an attachment</label>
+      <label class="chk"><input type="checkbox" id="q-flag"> Flagged</label>
+      <label class="chk"><input type="checkbox" id="q-unread"> Unread only</label>
+    </div>
+  </div>
+  <div class="bout">
+    <code id="q-out" class="empty">Pick some options above</code>
+    <button type="button" class="cp" id="q-copy" aria-label="Copy the search query">
+      <svg class="i"><use href="#i-copy" xlink:href="#i-copy"/></svg>
+    </button>
+  </div>
+</div>
+<p>Paste the result into Outlook's search box and press Enter.</p>
+
+<h3><svg class="i"><use href="#i-book" xlink:href="#i-book"/></svg>The operators</h3>
+<div class="tw">
+<table class="ops">
+<thead><tr><th>Type this</th><th>Finds</th></tr></thead>
+<tbody>
+<tr><td>from:"jane smith"</td><td>Everything from that person</td></tr>
+<tr><td>to:jane</td><td>Everything you sent to them</td></tr>
+<tr><td>cc:jane</td><td>Where they were copied in</td></tr>
+<tr><td>participants:jane</td><td>To, Cc and Bcc together</td></tr>
+<tr><td>subject:"monthly report"</td><td>That phrase in the subject line</td></tr>
+<tr><td>body:budget</td><td>The word in the message body</td></tr>
+<tr><td>hasattachment:yes</td><td>Messages with attachments</td></tr>
+<tr><td>attachment:report.xlsx</td><td>A specific attached file</td></tr>
+<tr><td>received:last week</td><td>Also today, yesterday, this month, last month</td></tr>
+<tr><td>received:&gt;=01/07/2026</td><td>On or after a date — month/day/year</td></tr>
+<tr><td>category:"Blue category"</td><td>Everything with that category</td></tr>
+<tr><td>messagesize:&gt;5MB</td><td>Large messages, for clearing space</td></tr>
+<tr><td>has:flag</td><td>Anything flagged for follow-up</td></tr>
+<tr><td>isread:no</td><td>Unread only</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>AND</strong>, <strong>OR</strong> and <strong>NOT</strong> must be capitals or Outlook treats them as ordinary words. Two terms side by side count as AND automatically.</p>
+
+<div class="note">
+  <svg class="i"><use href="#i-warn" xlink:href="#i-warn"/></svg>
+  <div class="nb">
+    <strong class="lbl">Search the right place</strong>
+    <p>Search defaults to the current folder. The dropdown beside the search box switches to <strong>All Mailboxes</strong> or <strong>Current Mailbox</strong> — check this first if a message you're certain exists doesn't appear.</p>
+    <p>In new Outlook these operators are less reliable than in classic. If <code>subject:</code> returns too much, use the <strong>filter icon</strong> beside the search box and pick the field there.</p>
+  </div>
+</div>
+
+<h2 id="send"><svg class="i"><use href="#i-send" xlink:href="#i-send"/></svg>Sending</h2>
+
+<h3><svg class="i"><use href="#i-users" xlink:href="#i-users"/></svg>To, Cc and Bcc</h3>
+<div class="cards">
+  <div class="card"><svg class="i"><use href="#i-send" xlink:href="#i-send"/></svg><b>To</b><span>People who need to act. If nobody's in To, nothing happens.</span></div>
+  <div class="card"><svg class="i"><use href="#i-users" xlink:href="#i-users"/></svg><b>Cc</b><span>People who need to know but needn't reply.</span></div>
+  <div class="card"><svg class="i"><use href="#i-lock" xlink:href="#i-lock"/></svg><b>Bcc</b><span>Hidden recipients. Protects a large list and blocks Reply All.</span></div>
+</div>
+<p>Bcc is hidden by default in classic Outlook. In a new message: <strong>Options</strong> › <strong>Bcc</strong>. It stays on afterwards.</p>
+
+<div class="note stop">
+  <svg class="i"><use href="#i-warn" xlink:href="#i-warn"/></svg>
+  <div class="nb">
+    <strong class="lbl">Reply All is one key away</strong>
+    <p><kbd>Ctrl</kbd>+<kbd>R</kbd> replies to the sender. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> replies to everyone.</p>
+    <p>Before Reply All, check who's on the thread — including anyone copied in from outside your organisation.</p>
+  </div>
+</div>
+
+<h3><svg class="i"><use href="#i-clip" xlink:href="#i-clip"/></svg>Attachments</h3>
+<ul class="il">
+  <li><svg class="i"><use href="#i-clip" xlink:href="#i-clip"/></svg>Write "attached" last, so Outlook's missing-attachment warning can catch you.</li>
+  <li><svg class="i"><use href="#i-share" xlink:href="#i-share"/></svg>Above roughly 20 MB, send a OneDrive or SharePoint link instead — <strong>Insert</strong> › <strong>Link</strong>.</li>
+  <li><svg class="i"><use href="#i-lock" xlink:href="#i-lock"/></svg>Sending a spreadsheet nobody should edit? Export to PDF first.</li>
+</ul>
+
+<h3><svg class="i"><use href="#i-clock" xlink:href="#i-clock"/></svg>Schedule send</h3>
+<div class="path" data-v="classic">
+  <svg class="i"><use href="#i-clock" xlink:href="#i-clock"/></svg>
+  <div><span class="vlabel">Classic Outlook</span>In the message: <strong>Options</strong> › <strong>Delay Delivery</strong> › set a time</div>
+</div>
+<div class="path" data-v="new">
+  <svg class="i"><use href="#i-clock" xlink:href="#i-clock"/></svg>
+  <div><span class="vlabel">New Outlook</span>The arrow beside <strong>Send</strong> › <strong>Schedule send</strong></div>
+</div>
+<p>Good for writing outside hours without landing in someone's evening — and it gives you a window to change your mind.</p>
+
+<h3><svg class="i"><use href="#i-undo" xlink:href="#i-undo"/></svg>Undo send</h3>
+<div class="path" data-v="classic">
+  <svg class="i"><use href="#i-warn" xlink:href="#i-warn"/></svg>
+  <div><span class="vlabel">Classic Outlook</span>Not available. Use Delay Delivery instead, or set a rule to hold all mail for a minute.</div>
+</div>
+<div class="path" data-v="new">
+  <svg class="i"><use href="#i-undo" xlink:href="#i-undo"/></svg>
+  <div><span class="vlabel">New Outlook</span><strong>Settings</strong> › <strong>Mail</strong> › <strong>Compose and reply</strong> › <strong>Undo send</strong> — set it to 10 seconds</div>
+</div>
+<p>Ten seconds of hesitation catches more mistakes than recall ever will.</p>
+
+<div class="note stop">
+  <svg class="i"><use href="#i-warn" xlink:href="#i-warn"/></svg>
+  <div class="nb">
+    <strong class="lbl">Recall rarely works</strong>
+    <p><strong>Message</strong> › <strong>Actions</strong> › <strong>Recall This Message</strong> only stands a chance if the recipient is inside your organisation, hasn't opened it, and uses Outlook. Outside your organisation it does nothing.</p>
+    <p>If a message has gone somewhere it shouldn't, send a short correction. Assume it has been read.</p>
+  </div>
+</div>
+
+<h3><svg class="i"><use href="#i-pen" xlink:href="#i-pen"/></svg>Signatures</h3>
+<div class="path" data-v="classic">
+  <svg class="i"><use href="#i-pen" xlink:href="#i-pen"/></svg>
+  <div><span class="vlabel">Classic Outlook</span><strong>File</strong> › <strong>Options</strong> › <strong>Mail</strong> › <strong>Signatures</strong></div>
+</div>
+<div class="path" data-v="new">
+  <svg class="i"><use href="#i-pen" xlink:href="#i-pen"/></svg>
+  <div><span class="vlabel">New Outlook</span><strong>Settings</strong> › <strong>Mail</strong> › <strong>Compose and reply</strong></div>
+</div>
+<p>Set two — a full one for new messages, a short one for replies, so a long thread doesn't collect your job title six times.</p>
+
+<h2 id="followup"><svg class="i"><use href="#i-flag" xlink:href="#i-flag"/></svg>Follow-up</h2>
+
+<ul class="il">
+  <li><svg class="i"><use href="#i-flag" xlink:href="#i-flag"/></svg><strong>Flags.</strong> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> flags a message and sets a due date and reminder. Flag things you're <em>waiting on other people for</em>, not just your own actions — it's the only reliable way to notice a reply that never came.</li>
+  <li><svg class="i"><use href="#i-layers" xlink:href="#i-layers"/></svg><strong>Quick Steps.</strong> Classic Outlook only, on the <strong>Home</strong> tab. One button that does several things at once — mark read, categorise, move to Archive. Worth building for anything you do daily.</li>
+  <li><svg class="i"><use href="#i-clock" xlink:href="#i-clock"/></svg><strong>Snooze.</strong> New Outlook hides a message until a time you choose. Classic has no equivalent — flag it with a reminder date instead.</li>
+</ul>
+
+<h2 id="calendar"><svg class="i"><use href="#i-cal" xlink:href="#i-cal"/></svg>Calendar</h2>
+
+<h3><svg class="i"><use href="#i-users" xlink:href="#i-users"/></svg>Booking a meeting</h3>
+<ol class="steps">
+  <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> opens a new meeting request from anywhere.</li>
+  <li>Add attendees, then open <strong>Scheduling Assistant</strong> to see everyone's free/busy side by side, and drag to a slot that works.</li>
+  <li>Mark optional attendees as optional. It changes how people treat the invitation.</li>
+  <li>Put the purpose in the subject and the agenda in the body. "Catch up" tells nobody whether to prepare.</li>
+  <li>Add <strong>Teams meeting</strong> before sending if anyone is remote — adding it later re-sends the invite to everyone.</li>
+</ol>
+
+<div class="note">
+  <svg class="i"><use href="#i-warn" xlink:href="#i-warn"/></svg>
+  <div class="nb">
+    <strong class="lbl">Editing a recurring meeting</strong>
+    <p>Outlook asks whether you're changing one occurrence or the whole series. Choosing the series overwrites every past and future instance, including ones people have already rearranged. When in doubt, change the single occurrence.</p>
+  </div>
+</div>
+
+<h3><svg class="i"><use href="#i-bell" xlink:href="#i-bell"/></svg>Automatic replies (out of office)</h3>
+<div class="path" data-v="classic">
+  <svg class="i"><use href="#i-bell" xlink:href="#i-bell"/></svg>
+  <div><span class="vlabel">Classic Outlook</span><strong>File</strong> › <strong>Automatic Replies</strong></div>
+</div>
+<div class="path" data-v="new">
+  <svg class="i"><use href="#i-bell" xlink:href="#i-bell"/></svg>
+  <div><span class="vlabel">New Outlook</span><strong>Settings</strong> › <strong>Accounts</strong> › <strong>Automatic replies</strong></div>
+</div>
+<ul class="b">
+  <li>Set a start and end time so it switches itself off.</li>
+  <li>Write two versions — one for colleagues, one for people outside. The external one gives less detail.</li>
+  <li>Name who to contact instead, with their address. An out of office that only says you're away isn't much help.</li>
+</ul>
+
+<h3><svg class="i"><use href="#i-share" xlink:href="#i-share"/></svg>Sharing and delegates</h3>
+<ul class="il">
+  <li><svg class="i"><use href="#i-share" xlink:href="#i-share"/></svg><strong>Share</strong> lets someone see your calendar. Choose the detail level: availability only, limited, or full.</li>
+  <li><svg class="i"><use href="#i-users" xlink:href="#i-users"/></svg><strong>Delegate</strong> lets someone act for you — accepting invitations and sending on your behalf. A far bigger permission; grant it deliberately.</li>
+  <li><svg class="i"><use href="#i-lock" xlink:href="#i-lock"/></svg><strong>Private</strong> on a personal appointment means shared viewers see only that you're busy.</li>
+</ul>
+
+<h2 id="ref"><svg class="i"><use href="#i-book" xlink:href="#i-book"/></svg>Quick reference</h2>
+
+<h3><svg class="i"><use href="#i-key" xlink:href="#i-key"/></svg>Shortcuts</h3>
+<div class="tw">
+<table class="keys">
+<thead><tr><th>Keys</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td>Ctrl + Shift + M</td><td>New email from anywhere</td></tr>
+<tr><td>Ctrl + R</td><td>Reply</td></tr>
+<tr><td>Ctrl + Shift + R</td><td>Reply All</td></tr>
+<tr><td>Ctrl + F</td><td>Forward — not find</td></tr>
+<tr><td>Alt + S</td><td>Send</td></tr>
+<tr><td>Ctrl + E</td><td>Jump to search</td></tr>
+<tr><td>Ctrl + Shift + V</td><td>Move to folder</td></tr>
+<tr><td>Backspace</td><td>Archive</td></tr>
+<tr><td>Ctrl + Q / Ctrl + U</td><td>Mark read / unread</td></tr>
+<tr><td>Ctrl + Shift + G</td><td>Flag for follow-up</td></tr>
+<tr><td>Ctrl + 1 / 2 / 3 / 4</td><td>Mail / Calendar / People / Tasks</td></tr>
+<tr><td>Ctrl + Shift + A</td><td>New appointment</td></tr>
+<tr><td>Ctrl + Shift + Q</td><td>New meeting request</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note">
+  <svg class="i"><use href="#i-warn" xlink:href="#i-warn"/></svg>
+  <div class="nb">
+    <strong class="lbl">Ctrl + F forwards</strong>
+    <p>In every other program it opens Find. In Outlook it forwards the message you're reading. Use <kbd>Ctrl</kbd>+<kbd>E</kbd> to search.</p>
+  </div>
+</div>
+
+<h3><svg class="i"><use href="#i-layers" xlink:href="#i-layers"/></svg>Where things live</h3>
+<div class="tw">
+<table class="paths">
+<thead><tr><th>Setting</th><th>Classic</th><th>New Outlook</th></tr></thead>
+<tbody>
+<tr><td>Rules</td><td>Home › Rules</td><td>Settings › Mail › Rules</td></tr>
+<tr><td>Signatures</td><td>File › Options › Mail</td><td>Settings › Mail › Compose and reply</td></tr>
+<tr><td>Out of office</td><td>File › Automatic Replies</td><td>Settings › Accounts › Automatic replies</td></tr>
+<tr><td>Schedule send</td><td>Options › Delay Delivery</td><td>Arrow beside Send › Schedule send</td></tr>
+<tr><td>Undo send</td><td>Not available</td><td>Settings › Mail › Compose and reply</td></tr>
+<tr><td>Focused Inbox</td><td>View › Show Focused Inbox</td><td>Settings › Mail › Layout</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3><svg class="i"><use href="#i-warn" xlink:href="#i-warn"/></svg>The four mistakes worth avoiding</h3>
+<ul class="il">
+  <li><svg class="i"><use href="#i-users" xlink:href="#i-users"/></svg><strong>Reply All</strong> when you meant Reply. One key apart.</li>
+  <li><svg class="i"><use href="#i-cal" xlink:href="#i-cal"/></svg><strong>Editing the whole series</strong> when you meant one occurrence.</li>
+  <li><svg class="i"><use href="#i-undo" xlink:href="#i-undo"/></svg><strong>Trusting recall.</strong> Send a correction instead.</li>
+  <li><svg class="i"><use href="#i-rules" xlink:href="#i-rules"/></svg><strong>A rule that hides something you must act on.</strong> Rules are for noise only.</li>
+</ul>
+
+<footer>
+  Paths shown for classic Outlook for Windows and new Outlook for Windows. Microsoft is moving users
+  to new Outlook in stages, with classic supported until at least 2029, so both will be in use for
+  some time. Mac and web layouts differ slightly.
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- version toggle ---------- */
+  var btns = document.querySelectorAll('.vt button');
+  function setVersion(v){
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.set === v ? 'true':'false'); });
+    document.querySelectorAll('[data-v]').forEach(function(el){
+      el.classList.toggle('show', el.getAttribute('data-v') === v);
+    });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ setVersion(b.dataset.set); });
+  });
+  setVersion('classic');
+
+  /* ---------- scroll spy ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.barnav a'));
+  var secs = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  function spy(){
+    var best = -1;
+    secs.forEach(function(el,i){ if(el && el.getBoundingClientRect().top <= 150) best = i; });
+    links.forEach(function(a,i){ a.classList.toggle('on', i === best); });
+  }
+  var t=false;
+  window.addEventListener('scroll', function(){
+    if(!t){ t=true; requestAnimationFrame(function(){ spy(); t=false; }); }
+  }, {passive:true});
+  spy();
+
+  /* ---------- copy helper ---------- */
+  function copy(text, btn){
+    function ok(){
+      btn.classList.add('done');
+      var u=btn.querySelector('use');
+      u.setAttribute('href','#i-tick'); u.setAttribute('xlink:href','#i-tick');
+      setTimeout(function(){
+        btn.classList.remove('done');
+        var u2=btn.querySelector('use');
+        u2.setAttribute('href','#i-copy'); u2.setAttribute('xlink:href','#i-copy');
+      }, 1400);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok, function(){ fallback(text, ok); });
+    } else { fallback(text, ok); }
+  }
+  function fallback(text, done){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly',''); 
+    ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- search builder ---------- */
+  var from=document.getElementById('q-from'), subj=document.getElementById('q-subj'),
+      when=document.getElementById('q-when'), dates=document.getElementById('q-dates'),
+      d1=document.getElementById('q-d1'), d2=document.getElementById('q-d2'),
+      att=document.getElementById('q-att'), flag=document.getElementById('q-flag'),
+      unread=document.getElementById('q-unread'),
+      out=document.getElementById('q-out'), cpy=document.getElementById('q-copy');
+
+  function q(v){ v=v.trim(); return /\s/.test(v) ? '"'+v+'"' : v; }
+  function us(iso){                       // yyyy-mm-dd -> mm/dd/yyyy
+    var p=iso.split('-');
+    return p.length===3 ? p[1]+'/'+p[2]+'/'+p[0] : '';
+  }
+  function build(){
+    dates.classList.toggle('on', when.value === 'range');
+    var parts=[];
+    if(from.value.trim()) parts.push('from:'+q(from.value));
+    if(subj.value.trim()) parts.push('subject:'+q(subj.value));
+    if(when.value === 'range'){
+      var a=d1.value?us(d1.value):'', b=d2.value?us(d2.value):'';
+      if(a && b) parts.push('received:'+a+'..'+b);
+      else if(a) parts.push('received:>='+a);
+      else if(b) parts.push('received:<='+b);
+    } else if(when.value){
+      parts.push('received:'+when.value);
+    }
+    if(att.checked)   parts.push('hasattachment:yes');
+    if(flag.checked)  parts.push('has:flag');
+    if(unread.checked)parts.push('isread:no');
+
+    if(parts.length){
+      out.textContent = parts.join(' ');
+      out.classList.remove('empty');
+    } else {
+      out.textContent = 'Pick some options above';
+      out.classList.add('empty');
+    }
+  }
+  [from,subj,when,d1,d2,att,flag,unread].forEach(function(el){
+    el.addEventListener('input', build);
+    el.addEventListener('change', build);
+  });
+  cpy.addEventListener('click', function(){
+    if(out.classList.contains('empty')) return;
+    copy(out.textContent, cpy);
+  });
+  build();
+})();
+</script>
+</body>
+</html>
